@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Access Portal</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        max-width: 600px;
+        width: 90%;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+        background-color: #00c6ff;
+        color: black;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #0072ff;
+        color: white;
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 20px;
+        line-height: 1.6;
+    }
+
+    .error {
+        color: red;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Secure Access Required</h1>
+    <p>Enter the access code to proceed:</p>
+    
+    <input type="password" id="codeInput" placeholder="Enter code">
+    <br>
+    <button onclick="checkCode()">Enter</button>
+    
+    <p id="errorMessage" class="error"></p>
+
+    <div id="secretContent" class="hidden">
+        <h2>Mission Briefing</h2>
+        <p>
+            Schengen has been restored but Europe is in chaos. Its core values have vanished.
+            Human dignity, freedom, democracy, equality, rule of law and human rights are lost.
+            Hidden around the room are clues to show what has happened to each value and how it is supposed to be.
+            Your mission: follow the hints, solve the puzzle and restore the European system.
+        </p>
+    </div>
+</div>
+
+<script>
+function checkCode() {
+    var code = document.getElementById("codeInput").value;
+    var correctCode = "33";
+
+    if (code === correctCode) {
+        document.getElementById("secretContent").style.display = "block";
+        document.getElementById("errorMessage").innerText = "";
+    } else {
+        document.getElementById("errorMessage").innerText = "Incorrect code. Try again.";
+    }
+}
+</script>
+
+</body>
+</html>
